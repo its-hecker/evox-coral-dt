@@ -4,7 +4,6 @@
 # Infinity-X Build Flags
 # 3D face unlock (Pixel Neural Core) replaces Infinity's camera-based FaceUnlock
 TARGET_FACE_UNLOCK_SUPPORTED := false
-EVO_BUILD_TYPE := Unofficial
 TARGET_PROVIDES_FACE_UNLOCK_HAL := true
 TARGET_ENABLE_BLUR := true
 TARGET_HAS_UDFPS := false
