@@ -20,7 +20,7 @@ PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 # RisingChipset below generates ro.rising.chipset; do not define it twice.
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/rr/config/common_full_phone.mk)
 
 #
 # All components inherited here go to system image
@@ -57,7 +57,7 @@ PRODUCT_BRAND := google
 PRODUCT_DEVICE := coral
 PRODUCT_MANUFACTURER := Google
 PRODUCT_MODEL := Pixel 4 XL
-PRODUCT_NAME := lineage_coral
+PRODUCT_NAME := rr_coral
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="coral-user 13 TP1A.221005.002.B2 9382335 release-keys" \
