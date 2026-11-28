@@ -1,58 +1,42 @@
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
-# Infinity-X Build Flags
-# 3D face unlock (Pixel Neural Core) replaces Infinity's camera-based FaceUnlock
+# DerpFest Android 17 product adaptation for Google Pixel 4 XL (coral)
+#
+# Use the stock IR/3D face HAL instead of a ROM-provided camera FaceUnlock.
 TARGET_FACE_UNLOCK_SUPPORTED := false
-EVO_BUILD_TYPE := Unofficial
 TARGET_PROVIDES_FACE_UNLOCK_HAL := true
-TARGET_ENABLE_BLUR := true
-TARGET_HAS_UDFPS := false
+DERPFEST_BUILD_TYPE := Community
 WITH_GMS := true
-# GoogleCameraCoral replaces Infinity-X's default Aperture app.
+
+# The stock Google Camera payload replaces the ROM's default camera app.
 PRODUCT_NO_CAMERA := true
 
-# Build mainline modules from source and ignore apex contributions
+# Build mainline modules from source and ignore apex contributions.
 PRODUCT_BUILD_IGNORE_APEX_CONTRIBUTION_CONTENTS := true
 PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 
-# RisingOS About Phone properties: market name and camera are in product.prop.
-# RisingChipset below generates ro.rising.chipset; do not define it twice.
-
-# Inherit some common Lineage stuff.
+# Inherit common Lineage/DerpFest phone configuration.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-#
-# All components inherited here go to system image
-#
+# Oslo's SystemUI allowlist is a static overlay and must be included in the
+# compile-time SystemUI resources. Keep it ahead of ROM product overlays.
+PRODUCT_PACKAGE_OVERLAYS := device/google/coral/overlay-oslo $(PRODUCT_PACKAGE_OVERLAYS)
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
-
-# Enable mainline checking
-PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
-
-#
-# All components inherited here go to system_ext image
-#
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_system_ext.mk)
-
-#
-# All components inherited here go to product image
-#
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_product.mk)
 
-#
-# All components inherited here go to vendor image
-#
-# TODO(b/136525499): move *_vendor.mk into the vendor makefile later
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
 TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_vendor.mk)
 
 include device/google/coral/coral/device.mk
 
-# Device identifier. This must come after all inclusions
+# Device identity; product name remains lineage_coral for the shared device tree.
 PRODUCT_BRAND := google
 PRODUCT_DEVICE := coral
 PRODUCT_MANUFACTURER := Google
@@ -65,6 +49,4 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=coral
 
 $(call inherit-product, vendor/google/coral/coral-vendor.mk)
-
-# Stock Google Camera 8.7 for coral, tested and promoted to stable.
 $(call inherit-product, device/google/coral/camera/camera.mk)
