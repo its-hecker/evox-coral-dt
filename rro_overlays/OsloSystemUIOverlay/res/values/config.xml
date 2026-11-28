@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
-    <!-- Keep Infinity's existing privileged plugins because resource arrays
+    <!-- Keep Voltage's existing privileged plugins because resource arrays
          replace each other. Explicit Oslo components are accepted on user
          builds by both the component gate and the package class-loader gate.
          This is a separate signed system_ext APK, independent of the generated
@@ -9,7 +9,6 @@
     <string-array name="config_pluginAllowlist" translatable="false">
         <item>com.android.systemui</item>
         <item>com.android.systemui.plugin.globalactions.wallet</item>
-        <item>org.lineageos.settings.device</item>
         <item>com.android.systemui.clocks</item>
         <item>com.android.systemui.clocks.debug</item>
         <item>com.android.systemui.clocks.bignum</item>

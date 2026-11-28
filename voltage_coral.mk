@@ -1,26 +1,26 @@
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
-# Infinity-X Build Flags
-# 3D face unlock (Pixel Neural Core) replaces Infinity's camera-based FaceUnlock
+# VoltageOS build flags
+# The stock IR 3D face HAL replaces Voltage's camera-based FaceUnlock package.
+# (vendor/voltage/config/common.mk only adds FaceUnlock when this is true.)
 TARGET_FACE_UNLOCK_SUPPORTED := false
-EVO_BUILD_TYPE := Unofficial
-TARGET_PROVIDES_FACE_UNLOCK_HAL := true
 TARGET_ENABLE_BLUR := true
-TARGET_HAS_UDFPS := false
-WITH_GMS := true
-# GoogleCameraCoral replaces Infinity-X's default Aperture app.
+TARGET_BOOT_ANIMATION_RES := 1440
+# GoogleCameraCoral replaces Voltage's default Aperture app.
 PRODUCT_NO_CAMERA := true
+# Voltage's BoardConfigReservedSize.mk skips the large product-partition reserve
+# when WITH_GMS is true. This tree ships Google blobs (camera, parts, wallpapers),
+# so keep it set. It does not add GApps by itself.
+WITH_GMS := true
+# VOLTAGE_BUILD_TYPE defaults to UNOFFICIAL in vendor/voltage/config/version.mk.
 
 # Build mainline modules from source and ignore apex contributions
 PRODUCT_BUILD_IGNORE_APEX_CONTRIBUTION_CONTENTS := true
 PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 
-# RisingOS About Phone properties: market name and camera are in product.prop.
-# RisingChipset below generates ro.rising.chipset; do not define it twice.
-
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common VoltageOS stuff.
+$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
 
 #
 # All components inherited here go to system image
@@ -57,7 +57,7 @@ PRODUCT_BRAND := google
 PRODUCT_DEVICE := coral
 PRODUCT_MANUFACTURER := Google
 PRODUCT_MODEL := Pixel 4 XL
-PRODUCT_NAME := lineage_coral
+PRODUCT_NAME := voltage_coral
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="coral-user 13 TP1A.221005.002.B2 9382335 release-keys" \

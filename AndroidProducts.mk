@@ -11,8 +11,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_coral.mk
+    $(LOCAL_DIR)/voltage_coral.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_coral-cp2a-userdebug \
-    lineage_coral-cp2a-user
+    voltage_coral-cp2a-userdebug \
+    voltage_coral-cp2a-user

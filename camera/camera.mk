@@ -1,5 +1,5 @@
 # Original Google Camera 8.7.250.494820638.44, with its signed feature splits.
-# Defined in vendor/google/coral/camera; only lineage_coral inherits this file.
+# Defined in vendor/google/coral/camera; only voltage_coral inherits this file.
 PRODUCT_PACKAGES += \
     GoogleCameraCoral
 

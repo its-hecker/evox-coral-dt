@@ -6,15 +6,14 @@
 <resources>
     <!-- SystemUI plugins that can be loaded on user builds.
 
-         vendor/infinity/overlay/common defines this array too, and product
+         vendor/voltage/overlay/common defines this array too, and product
          overlays win over device overlays, so this directory is prepended to
          PRODUCT_PACKAGE_OVERLAYS. Arrays are replaced, not merged: keep this
-         in sync with vendor/infinity (last synced at 29564a4) and append
+         in sync with vendor/voltage (branch 17) and append
          com.google.oslo for Motion Sense. -->
     <string-array name="config_pluginAllowlist" translatable="false">
         <item>com.android.systemui</item>
         <item>com.android.systemui.plugin.globalactions.wallet</item>
-        <item>org.lineageos.settings.device</item>
         <item>com.android.systemui.clocks</item>
         <item>com.android.systemui.clocks.debug</item>
         <item>com.android.systemui.clocks.bignum</item>
