@@ -68,12 +68,3 @@ $(call inherit-product, vendor/google/coral/coral-vendor.mk)
 
 # Stock Google Camera 8.7 for coral, tested and promoted to stable.
 $(call inherit-product, device/google/coral/camera/camera.mk)
-
-# DEBUG ONLY: userdebug builds are intentionally ADB-accessible without an RSA
-# prompt to collect logs from boot failures. This disables host authentication
-# for any physical USB host while this test build is running. Never use this
-# override for user/release builds or distribute such a userdebug image.
-ifeq ($(TARGET_BUILD_VARIANT),userdebug)
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES := $(filter-out ro.adb.secure=% persist.sys.usb.config=%,$(PRODUCT_SYSTEM_DEFAULT_PROPERTIES))
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0 persist.sys.usb.config=adb
-endif
