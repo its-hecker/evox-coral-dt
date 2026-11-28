@@ -68,3 +68,17 @@ $(call inherit-product, vendor/google/coral/coral-vendor.mk)
 
 # Stock Google Camera 8.7 for coral, tested and promoted to stable.
 $(call inherit-product, device/google/coral/camera/camera.mk)
+
+# -----------------------------------------------------------------------------
+# Test builds only (userdebug/eng): ADB on at boot with no RSA authorisation, so
+# a build that hangs at the boot logo can still be reached with adb.
+# VoltageOS (vendor/voltage/config/common.mk) forces ro.adb.secure=1 on every
+# non-eng variant via PRODUCT_SYSTEM_DEFAULT_PROPERTIES. init reads
+# /product/etc/build.prop after /system, so the values below win.
+# Release (user) builds skip this block: nothing to revert before a release.
+# -----------------------------------------------------------------------------
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.adb.secure=0 \
+    persist.sys.usb.config=adb
+endif
