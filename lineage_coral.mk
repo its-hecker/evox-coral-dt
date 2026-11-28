@@ -23,15 +23,6 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # compile-time SystemUI resources. Keep it ahead of ROM product overlays.
 PRODUCT_PACKAGE_OVERLAYS := device/google/coral/overlay-oslo $(PRODUCT_PACKAGE_OVERLAYS)
 
-# DEBUG ONLY: let a userdebug build expose unauthenticated ADB while booting,
-# so a boot-logo hang can be debugged without using the on-device RSA prompt.
-# Never add this override to eng or user/release builds.
-ifeq ($(TARGET_BUILD_VARIANT),userdebug)
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.adb.secure=0 \
-    persist.sys.usb.config=adb
-endif
-
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
