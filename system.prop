@@ -3,3 +3,9 @@ debug.renderengine.blur_algorithm=kawase2_fix_aliasing
 
 # HWUI (framework prop: vendor_init may not set it from vendor.prop)
 ro.hwui.render_ahead=5
+
+# StrictMode: eng builds enable StrictMode's Activity-leak check in every bundled app
+# (Launcher3, SystemUI, Settings...). On each Activity destroy it runs System.gc() twice
+# on the UI thread - 1-3 s freezes per relaunch on this device. Also stops the per-thread
+# DiskRead/Explicit-GC violation logging + dropbox writes in system_server.
+persist.sys.strictmode.disable=true
