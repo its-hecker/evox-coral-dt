@@ -15,6 +15,18 @@ $(call inherit-product-if-exists, vendor/lunaris/dolby/dolby.mk)
 # Inherit common Pixel configuration
 include hardware/google/pixel/common/pixel-common-device.mk
 
+# Pixel's eng-only Wi-Fi debug block (wifi_diagnostic, wifi_sniffer, wifi_perf_diag) pulls in
+# sepolicy that needs types this tree does not carry (for example logger_app) and packages that
+# are not part of it, which breaks the vendor sepolicy build on eng variants. Drop it.
+BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out \
+    hardware/google/pixel-sepolicy/wifi_diagnostic \
+    hardware/google/pixel-sepolicy/wifi_sniffer \
+    hardware/google/pixel-sepolicy/wifi_perf_diag, \
+    $(BOARD_VENDOR_SEPOLICY_DIRS))
+PRODUCT_PACKAGES_DEBUG := $(filter-out \
+    wifi_diagnostic wifi_sniffer wifi_perf_diag, \
+    $(PRODUCT_PACKAGES_DEBUG))
+
 # Inherit legacy Pixel configuration
 include hardware/google/pixel/mm/device_legacy.mk
 
