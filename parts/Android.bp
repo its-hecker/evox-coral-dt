@@ -4,6 +4,17 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+// Privileged permission allowlist for GoogleParts. system_server aborts boot
+// ("Signature|privileged permissions not in privileged permission allowlist")
+// when a priv-app requests a signature|privileged permission not listed here.
+prebuilt_etc {
+    name: "privapp_allowlist_org.lineageos.settings",
+    src: "privapp_allowlist_org.lineageos.settings.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+    filename_from_src: true,
+}
+
 android_app {
     name: "GoogleParts",
 
@@ -13,6 +24,8 @@ android_app {
     platform_apis: true,
     privileged: true,
     system_ext_specific: true,
+
+    required: ["privapp_allowlist_org.lineageos.settings"],
 
     static_libs: [
         "org.lineageos.settings.resources",
