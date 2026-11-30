@@ -1,0 +1,11 @@
+Build type: Testing
+Device: Pixel 4 XL (coral)
+Device maintainer: Hecker (its-hecker)
+
+Highlights & Device Specific Changes:
+=====================================
+
+===== November 29th, 2026 =====
+
+- Initial crDroid 13 (Android 17) device tree and local manifest for coral
+- Hardware 3D Face Unlock, Motion Sense (Oslo) and stock Google Camera 8.7 carried over from the Evolution X tree

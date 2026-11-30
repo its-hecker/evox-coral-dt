@@ -48,8 +48,16 @@ FaceEnrollClient.java source file for review.
 Re-run it after syncing `frameworks/base`; the device repository cannot make a
 local framework change persist across an upstream framework reset by itself.
 
-The ROM uses Project Infinity-X's Gitea framework tree. Its exact server checkout
-has not been inspected remotely. The checked compatibility reference is
+crDroid Android 17 already carries both changes. On 2026-11-29 the
+`HidlToAidlSessionAdapter.java` and `FaceEnrollClient.java` from
+`crdroidandroid/android_frameworks_base` branch `17.0` (commit `831566c`) were
+run through this script: `--check` reports `already applied` and `--apply`
+leaves both files untouched. The script stays in the build helper as a guard: if
+a later crDroid sync reverts or reshapes either method, it refuses and names the
+method instead of patching an unknown source.
+
+The original investigation ran on Project Infinity-X's framework tree. The
+checked compatibility reference is
 [LineageOS Android 17 HIDL adapter](https://github.com/LineageOS/android_frameworks_base/blob/6cdc375a23b72398dbe0358832c9305d31b802aa/services/core/java/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSessionAdapter.java),
 whose logged branch and error behavior match the failure. The exact-method guards
 check compatibility on the build server instead of assuming its source revision.

@@ -55,7 +55,7 @@ def main() -> None:
         assert set(items) == expected, "Compiled allowlist differs from reviewed entries"
     print("Compiled static SystemUI overlay: PASS")
     print("system_ext install and platform signing rules: PASS")
-    print("Existing Infinity plugin entries retained: PASS")
+    print("Existing ROM plugin entries retained: PASS")
     print("Oslo overlay and sensor components included: PASS")
     print("No executable payload or custom wallpaper components: PASS")
     print("Phone overlay activation and Oslo behavior remain to be verified.")

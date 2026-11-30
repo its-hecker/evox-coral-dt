@@ -7,7 +7,9 @@ product/priv-app/DeviceIntelligenceNetworkPrebuilt/DeviceIntelligenceNetworkPreb
 product/priv-app/DevicePersonalizationPrebuiltPixel4/DevicePersonalizationPrebuiltPixel4.apk;PRESIGNED
 
 # Audio
-# matcher_tah.leveldb is installed by Evolution X vendor/gms (Soong matcher_tah).
+# matcher_tah.leveldb is installed by the GMS package (Soong matcher_tah in
+# Evolution X's vendor/gms), so it is not extracted here. A build without that
+# package does not ship it.
 product/etc/firmware/music_detector.descriptor
 product/etc/firmware/music_detector.sound_model
 product/priv-app/AmbientSensePrebuilt/AmbientSensePrebuilt.apk;PRESIGNED

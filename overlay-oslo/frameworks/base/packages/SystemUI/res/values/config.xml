@@ -6,10 +6,11 @@
 <resources>
     <!-- SystemUI plugins that can be loaded on user builds.
 
-         vendor/infinity/overlay/common defines this array too, and product
-         overlays win over device overlays, so this directory is prepended to
-         PRODUCT_PACKAGE_OVERLAYS. Arrays are replaced, not merged: keep this
-         in sync with vendor/infinity (last synced at 29564a4) and append
+         vendor/lineage (crDroid's android_vendor_crdroid) defines this array
+         in overlay/common too, and product overlays win over device overlays,
+         so this directory is prepended to PRODUCT_PACKAGE_OVERLAYS. Arrays are
+         replaced, not merged: keep this in sync with that file (last synced
+         with android_vendor_crdroid 17.0 at 570e568) and append
          com.google.oslo for Motion Sense. -->
     <string-array name="config_pluginAllowlist" translatable="false">
         <item>com.android.systemui</item>

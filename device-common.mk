@@ -186,7 +186,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 # Default Permissions
-# Use a device-specific filename so this rule does not override RisingOS's
+# Use a device-specific filename so this rule does not override the ROM's
 # product default-permissions.xml installation from Soong.
 PRODUCT_COPY_FILES += \
     device/google/coral/configs/permissions/default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-coral.xml
@@ -229,7 +229,8 @@ PRODUCT_PACKAGES += \
     fs_config_dirs \
     fs_config_files
 
-# Evolution X imports its GMS packages through vendor/lineage/config.
+# GMS is not part of this tree. With WITH_GMS=true, crDroid imports it from
+# vendor/partner_gms through vendor/lineage/config/partner_gms.mk.
 
 # GPS
 PRODUCT_PACKAGES += \

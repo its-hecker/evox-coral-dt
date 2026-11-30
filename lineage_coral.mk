@@ -1,23 +1,22 @@
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
-# Infinity-X Build Flags
-# 3D face unlock (Pixel Neural Core) replaces Infinity's camera-based FaceUnlock
+#
+
+# crDroid build flags
+# The Pixel 4 XL has a hardware 3D Face Unlock HAL (IR cameras and Pixel
+# Neural Core), so crDroid's camera-based FaceUnlock app stays out of the build.
 TARGET_FACE_UNLOCK_SUPPORTED := false
-EVO_BUILD_TYPE := Unofficial
-TARGET_PROVIDES_FACE_UNLOCK_HAL := true
-TARGET_ENABLE_BLUR := true
-TARGET_HAS_UDFPS := false
-WITH_GMS := true
-# GoogleCameraCoral replaces Infinity-X's default Aperture app.
+
+# GoogleCameraCoral replaces crDroid's default Aperture app.
 PRODUCT_NO_CAMERA := true
+
+# GMS is opt-in. crDroid imports it from vendor/partner_gms through
+# vendor/lineage/config/partner_gms.mk when WITH_GMS=true is exported.
 
 # Build mainline modules from source and ignore apex contributions
 PRODUCT_BUILD_IGNORE_APEX_CONTRIBUTION_CONTENTS := true
 PRODUCT_MODULE_BUILD_FROM_SOURCE := true
-
-# RisingOS About Phone properties: market name and camera are in product.prop.
-# RisingChipset below generates ro.rising.chipset; do not define it twice.
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)

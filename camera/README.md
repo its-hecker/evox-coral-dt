@@ -8,7 +8,7 @@ original release key
 The maintainer confirmed on **2026-10-16** that the experimental Infinity-X coral
 build booted and Google Camera worked, and requested promotion to stable.
 This records general Camera operation; it does not claim separate validation
-of every shooting mode.
+of every shooting mode. It has not been validated on crDroid yet.
 
 The matching stable vendor branch defines `GoogleCameraCoral` as an
 `android_app_set`. It installs the untouched base and nine common feature APKs
@@ -18,7 +18,7 @@ and other common modules are included. APKs are neither merged nor re-signed.
 
 Only `lineage_coral.mk` inherits `camera.mk`; Flame's product does not select
 this package. Coral sets `PRODUCT_NO_CAMERA := true` before inheriting the common
-Infinity-X configuration, so Aperture is excluded from its builds. The Camera
+crDroid configuration, so Aperture is excluded from its builds. The Camera
 promotion does not modify the camera HAL, kernel, Face ID or Motion Sense implementation.
 Pixel Camera Services and the experimental2019 library already come from the
 vendor tree.
@@ -30,9 +30,10 @@ an in-app choice. The app also receives its legacy hidden-API allowlist.
 
 ## Build and verify
 
-Use `its-hecker/local_manifests` branch `cnb-Latest-stable` and follow
-`docs/GOOGLE_CAMERA.md`. Device, vendor and kernel remain on stable.
-The `gcam-experimental` branches are retained separately.
+Use `its-hecker/evox-coral-localmanifest` branch `crdroid`; its `build.sh` runs
+the hash preflight below. The device tree comes from `crdroid-dt`, vendor and
+kernel from their `main` branches. The `gcam-experimental` branches are retained
+separately.
 
 The vendor CI checks every installed APK's signature, package/version, SHA-256
 and native startup payload. A preflight without Android SDK tools:

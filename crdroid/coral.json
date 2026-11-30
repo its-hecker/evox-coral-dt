@@ -1,0 +1,30 @@
+{
+    "response": [
+        {
+            "maintainer": "Hecker (its-hecker)",
+            "oem": "Google",
+            "device": "Pixel 4 XL",
+            "filename": "",
+            "download": "",
+            "timestamp": 0,
+            "md5": "",
+            "sha256": "",
+            "size": 0,
+            "version": "",
+            "os_patch_level": "",
+            "os_sdk_level": 0,
+            "buildtype": "Testing",
+            "forum": "",
+            "gapps": "",
+            "firmware": "",
+            "modem": "",
+            "bootloader": "",
+            "recovery": "",
+            "paypal": "",
+            "telegram": "",
+            "dt": "https://github.com/its-hecker/evox-coral-dt/tree/crdroid-dt",
+            "common-dt": "",
+            "kernel": "https://github.com/its-hecker/evox-coral-kernel"
+        }
+    ]
+}

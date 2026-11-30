@@ -3,8 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Not listed in AndroidProducts.mk: the local manifest does not sync
+# vendor/google/flame, so only coral is built from this tree.
+
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 #
 # All components inherited here go to system image
