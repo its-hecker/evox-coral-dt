@@ -15,6 +15,16 @@ $(call inherit-product-if-exists, vendor/lunaris/dolby/dolby.mk)
 # Inherit common Pixel configuration
 include hardware/google/pixel/common/pixel-common-device.mk
 
+# pixel-common-device.mk adds Pixel Wi-Fi debug tools and their sepolicy on eng
+# builds. Their policy references logger_app, whose policy dir coral does not
+# include, so the vendor sepolicy fails to compile. Drop them for coral.
+BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out \
+    hardware/google/pixel-sepolicy/wifi_diagnostic \
+    hardware/google/pixel-sepolicy/wifi_sniffer \
+    hardware/google/pixel-sepolicy/wifi_perf_diag, \
+    $(BOARD_VENDOR_SEPOLICY_DIRS))
+PRODUCT_PACKAGES_DEBUG := $(filter-out wifi_diagnostic wifi_sniffer wifi_perf_diag,$(PRODUCT_PACKAGES_DEBUG))
+
 # Inherit legacy Pixel configuration
 include hardware/google/pixel/mm/device_legacy.mk
 
