@@ -27,6 +27,9 @@ $(call soong_config_set,chre,chre_daemon_dsp_library,//vendor/google/coral:libsd
 PRODUCT_COPY_FILES += \
     device/google/coral/configs/displayconfig/display_19260504575090817.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_19260504575090817.xml
 
+# Properties
+TARGET_PRODUCT_PROP += $(LOCAL_PATH)/coral/product.prop
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/coral/overlay
 

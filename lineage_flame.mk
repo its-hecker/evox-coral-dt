@@ -1,10 +1,23 @@
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
-#
+# Evolution X build flags
+# 3D face unlock (Pixel Neural Core) replaces the generic camera-based FaceUnlock
+TARGET_FACE_UNLOCK_SUPPORTED := false
+EVO_BUILD_TYPE := Unofficial
+TARGET_PROVIDES_FACE_UNLOCK_HAL := true
+TARGET_ENABLE_BLUR := true
+TARGET_HAS_UDFPS := false
+WITH_GMS := true
+# GoogleCameraFlame replaces the default Aperture app.
+PRODUCT_NO_CAMERA := true
+
+# Build mainline modules from source and ignore apex contributions
+PRODUCT_BUILD_IGNORE_APEX_CONTRIBUTION_CONTENTS := true
+PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 #
 # All components inherited here go to system image
@@ -13,7 +26,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
 
 # Enable mainline checking
-PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := relaxed
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
 
 #
 # All components inherited here go to system_ext image
@@ -49,3 +62,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=flame
 
 $(call inherit-product, vendor/google/flame/flame-vendor.mk)
+
+# Stock Google Camera 8.7 for flame (vendor/google/flame/camera).
+$(call inherit-product, device/google/coral/camera/camera-flame.mk)

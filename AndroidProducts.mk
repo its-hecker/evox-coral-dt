@@ -11,8 +11,11 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_coral.mk
+    $(LOCAL_DIR)/lineage_coral.mk \
+    $(LOCAL_DIR)/lineage_flame.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_coral-cp2a-userdebug \
-    lineage_coral-cp2a-user
+    lineage_coral-cp2a-user \
+    lineage_flame-cp2a-userdebug \
+    lineage_flame-cp2a-user

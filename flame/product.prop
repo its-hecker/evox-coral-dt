@@ -1,2 +1,5 @@
 # GMS
 ro.com.google.ime.height_ratio=1.2
+
+# Pixel 4 identity
+ro.product.marketname=Google Pixel 4

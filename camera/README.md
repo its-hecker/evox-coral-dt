@@ -16,8 +16,9 @@ together in `/product/app/GoogleCameraCoral/`. The six Tensor-specific `p21`,
 `p22` and `cheetah` modules are omitted. The native startup, portrait, panorama
 and other common modules are included. APKs are neither merged nor re-signed.
 
-Only `lineage_coral.mk` inherits `camera.mk`; Flame's product does not select
-this package. Coral sets `PRODUCT_NO_CAMERA := true` before inheriting the common
+Only `lineage_coral.mk` inherits `camera.mk`; `lineage_flame.mk` inherits the
+separate `camera-flame.mk`, which selects `GoogleCameraFlame` from
+`vendor/google/flame/camera`. Coral sets `PRODUCT_NO_CAMERA := true` before inheriting the common
 Infinity-X configuration, so Aperture is excluded from its builds. The Camera
 promotion does not modify the camera HAL, kernel, Face ID or Motion Sense implementation.
 Pixel Camera Services and the experimental2019 library already come from the
