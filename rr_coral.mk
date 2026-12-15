@@ -18,6 +18,18 @@ PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 # RisingOS About Phone properties: market name and camera are in product.prop.
 # RisingChipset below generates ro.rising.chipset; do not define it twice.
 
+# Boot-debug build (opt-in): RR_DEBUG_BOOT=1 bash .repo/local_manifests/build.sh
+#  - WITH_ADB_INSECURE: vendor/rr sets ro.adb.secure=0 (no adb authorization) and stops forcing
+#    ro.debuggable=0 on userdebug, so the build system also turns USB debugging on at boot
+#  - BoardConfig-common.mk adds androidboot.selinux=permissive to the kernel cmdline
+# Internal test builds only, refused for the user variant.
+ifneq ($(filter 1 true,$(RR_DEBUG_BOOT)),)
+ifeq ($(TARGET_BUILD_VARIANT),user)
+$(error RR_DEBUG_BOOT is for userdebug/eng test builds only)
+endif
+WITH_ADB_INSECURE := true
+endif
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/rr/config/common_full_phone.mk)
 

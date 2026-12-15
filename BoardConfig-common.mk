@@ -65,6 +65,12 @@ BOARD_KERNEL_CMDLINE += \
     cgroup.memory=nokmem usbcore.autosuspend=7 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 \
     androidboot.boot_devices=soc/1d84000.ufshc loop.max_part=7 loop.hw_queue_depth=31 \
     cgroup_disable=pressure
+
+# Boot-debug build (RR_DEBUG_BOOT=1, see rr_coral.mk): SELinux permissive.
+# init honours androidboot.selinux=permissive on userdebug/eng builds only.
+ifneq ($(filter 1 true,$(RR_DEBUG_BOOT)),)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
