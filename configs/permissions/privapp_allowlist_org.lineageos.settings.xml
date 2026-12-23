@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Privileged permission allowlist for GoogleParts (org.lineageos.settings).
+
+  GoogleParts is a privileged system_ext app (see parts/Android.bp), so every
+  signature|privileged permission it requests has to be listed here. If one is
+  missing, system_server aborts during boot with "Signature|privileged
+  permissions not in privileged permission allowlist" and the device loops on
+  the boot animation.
+
+  This file must be installed to system_ext: an allowlist in another partition
+  does not apply to apps that live in system_ext.
+-->
+<permissions>
+    <privapp-permissions package="org.lineageos.settings">
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+</permissions>

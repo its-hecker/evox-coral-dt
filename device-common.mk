@@ -375,6 +375,11 @@ PRODUCT_PACKAGES += \
     GoogleParts \
     GoogleOsloSystemUIOverlay
 
+# GoogleParts is a privileged system_ext app, so its signature|privileged
+# permissions must be allowlisted in system_ext or system_server aborts boot.
+PRODUCT_COPY_FILES += \
+    device/google/coral/configs/permissions/privapp_allowlist_org.lineageos.settings.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp_allowlist_org.lineageos.settings.xml
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
